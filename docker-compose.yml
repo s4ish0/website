@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      - PORT=4000
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-prod}
+      - DB_PATH=/data/data.sqlite
+    volumes:
+      - backend_data:/data
+    # Resource caps on the container that runs learner-submitted javac/java —
+    # a first line of defense until/unless execution is split out into its
+    # own isolated worker (see the hardening note in Dockerfile / README).
+    mem_limit: 768m
+    pids_limit: 256
+    ports:
+      - '4000:4000'
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - '8080:80'
+
+volumes:
+  backend_data:

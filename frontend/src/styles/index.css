@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #12151b;
+}
+::-webkit-scrollbar-thumb {
+  background: #343b48;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Respect reduced-motion preferences platform-wide */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Markdown theory content typography */
+.theory-content h2 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.15rem;
+  color: #F2A93C;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.theory-content p {
+  margin-bottom: 0.85rem;
+  line-height: 1.7;
+  color: #C3C9D4;
+}
+.theory-content pre {
+  background: #0B0D11;
+  border: 1px solid #262B35;
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: #E7E9EE;
+}
+.theory-content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+}
+.theory-content ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 0.85rem;
+  color: #C3C9D4;
+}
